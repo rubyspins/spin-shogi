@@ -13,10 +13,9 @@ position.play(position.move_from_usi("7g7f"))    # => true
 position.sfen(2)                                 # => "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL w - 2"
 ```
 
-Not on RubyGems yet. Until then:
-
 ```ruby
-gem "spin-shogi", github: "rubyspins/spin-shogi"
+# Gemfile
+gem "spin-shogi"
 ```
 
 ## Positions and moves
