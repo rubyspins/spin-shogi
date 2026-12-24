@@ -1,0 +1,26 @@
+module SpinShogi
+  class Move
+    attr_reader color: Symbol
+    attr_reader type: Symbol
+    attr_reader from: Square?
+    attr_reader to: Square
+    attr_reader captured: Symbol?
+    attr_reader promote: bool
+
+    def initialize: (Symbol, Symbol, Square?, Square, ?captured: Symbol?, ?promote: bool) -> void
+    def drop?: () -> bool
+    def promoting: () -> Move
+    def usi: () -> String
+    def ==: (Move) -> bool
+  end
+
+  class UsiMove
+    attr_reader from: Square?
+    attr_reader drop: Symbol?
+    attr_reader to: Square
+    attr_reader promote: bool
+
+    def initialize: (Square?, Symbol?, Square, bool) -> void
+    def self.parse: (String) -> UsiMove?
+  end
+end

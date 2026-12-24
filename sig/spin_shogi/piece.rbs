@@ -1,0 +1,22 @@
+module SpinShogi
+  class Piece
+    attr_reader color: Symbol
+    attr_reader type: Symbol
+    attr_reader sfen: String
+
+    def initialize: (Symbol, Symbol) -> void
+    def reach: (Integer) -> Integer
+    def promotable?: () -> bool
+    def promoted: () -> Piece
+    def unpromoted: () -> Piece
+    def rotate: () -> Piece
+    def self.promote: (Symbol) -> Symbol
+    def self.demote: (Symbol) -> Symbol
+    def self.in_set: (Symbol) -> Integer
+    def self.of: (Symbol, Symbol) -> Piece
+    def self.from_sfen: (String) -> Piece?
+    def facing: (Integer) -> Integer
+    def steps: () -> Array[Integer]
+    def slides: () -> Array[Integer]
+  end
+end

@@ -1,0 +1,38 @@
+# bin/lint. Off: what RuboCop's Metrics already cover, and what this code does on purpose.
+detectors:
+  TooManyStatements:
+    enabled: false
+  UtilityFunction:
+    enabled: false
+  IrresponsibleModule:
+    enabled: false
+  NilCheck:
+    enabled: false
+  Attribute:
+    enabled: false
+  TooManyConstants:
+    enabled: false
+  InstanceVariableAssumption:
+    enabled: false
+  FeatureEnvy:
+    enabled: false
+  DuplicateMethodCall:
+    enabled: false
+  ControlParameter:
+    enabled: false
+  LongParameterList:
+    max_params: 5
+  NestedIterators:
+    max_allowed_nesting: 2
+  TooManyInstanceVariables:
+    max_instance_variables: 8
+  TooManyMethods:
+    max_methods: 40
+  UncommunicativeVariableName:
+    accept: ['/^[a-z]$/', '/^_/', '/[0-9]$/']
+  UncommunicativeParameterName:
+    accept: ['/^[a-z]$/', '/^_/']
+  DataClump: # from, to and the like are the vocabulary of the rules
+    enabled: false
+  RepeatedConditional: # a move is a drop or it is not
+    enabled: false

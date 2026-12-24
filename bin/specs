@@ -1,0 +1,46 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Runs the specs on CRuby and as Spinel binaries, several at once. Fails when any fails.
+#   bin/specs [spec...]    default: every spec
+# SPINEL names the compiler (default: the one on PATH), and JOBS how many run at once.
+Dir.chdir(File.expand_path("..", __dir__))
+require "bundler/setup"
+require "etc"
+require "fileutils"
+require "open3"
+
+Encoding.default_external = Encoding::UTF_8
+
+FileUtils.mkdir_p("build")
+spec_lib = File.join(Gem.loaded_specs.fetch("spin-spec").full_gem_path, "lib")
+# The binary stops at a value that is not of the type sig/ declares.
+compile = "#{ENV.fetch("SPINEL", "spinel")} --rbs sig --cc='cc -DSP_RBS_CHECK' -I #{spec_lib}"
+specs = ARGV.empty? ? Dir["spec/*_spec.rb"] : ARGV
+waiting = Queue.new
+specs.each do |spec|
+  binary = "build/#{File.basename(spec, ".rb")}"
+  waiting << ["CRuby", spec, "ruby #{spec}"]
+  waiting << ["Spinel", spec, "#{compile} #{spec} -o #{binary} && #{binary}"]
+end
+waiting.close
+
+results = Queue.new
+Array.new(ENV.fetch("JOBS", Etc.nprocessors).to_i) do
+  Thread.new do
+    while (engine, spec, command = waiting.pop)
+      results << [engine, spec, *Open3.capture2e(command)]
+    end
+  end
+end.each(&:join)
+
+passed = true
+until results.empty?
+  engine, spec, output, status = results.pop
+  puts "#{engine.ljust(7)} #{spec}: #{output[/^\d+ examples?,.*/] || "no result"}"
+  next if status.success?
+
+  passed = false
+  puts output
+end
+exit passed

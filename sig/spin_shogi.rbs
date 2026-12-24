@@ -1,0 +1,5 @@
+module SpinShogi
+  VERSION: String
+
+  def self.init_count: () -> Integer
+end

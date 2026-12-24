@@ -1,0 +1,17 @@
+module SpinShogi
+  class Variant
+    attr_reader name: String
+    attr_reader files: Integer
+    attr_reader ranks: Integer
+    attr_reader promotion_ranks: Integer
+    attr_reader start_sfen: String
+
+    def initialize: (String, Integer, Integer, String, Array[untyped]) -> void
+    def include?: (Square) -> bool
+    def piece?: (Piece) -> bool
+    def promotion_zone?: (Symbol, Integer) -> bool
+    def promotes?: (Symbol, Square, Square) -> bool
+    def dead_rank?: (Symbol, Symbol, Integer) -> bool
+    def self.named: (String) -> Variant?
+  end
+end

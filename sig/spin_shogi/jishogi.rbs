@@ -1,0 +1,15 @@
+module SpinShogi
+  class Jishogi
+    def initialize: (Position, Symbol) -> void
+    def points: () -> Integer
+    def declaration_points: () -> Integer
+    def judge: (Symbol) -> Symbol
+    private def can_declare?: () -> bool
+    private def zone?: (Square) -> bool
+    private def pieces: () -> Array[Piece]
+    private def invaders: () -> Array[Piece]
+    private def on: (Array[Square]) -> Array[Piece]
+    private def reserve: () -> Integer
+    private def worth: (Symbol) -> Integer
+  end
+end

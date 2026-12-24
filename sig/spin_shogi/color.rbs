@@ -1,0 +1,6 @@
+module SpinShogi
+  module Color
+    def self.opposite: (Symbol) -> Symbol
+    def self.sfen: (Symbol) -> String
+  end
+end

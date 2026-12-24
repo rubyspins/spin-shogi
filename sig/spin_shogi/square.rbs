@@ -1,0 +1,14 @@
+module SpinShogi
+  class Square
+    attr_reader file: Integer
+    attr_reader rank: Integer
+    attr_reader index: Integer
+    attr_reader usi: String
+
+    def initialize: (Integer) -> void
+    def neighbor: (Integer) -> Square?
+    def direction_to: (Square) -> Integer?
+    def self.at: (Integer, Integer) -> Square?
+    def self.from_usi: (String) -> Square?
+  end
+end

@@ -1,0 +1,11 @@
+module SpinShogi
+  class Hand
+    def initialize: () -> void
+    def count: (Symbol) -> Integer
+    def held: (Symbol) -> Integer
+    def add: (Symbol, ?Integer) -> void
+    def take: (Symbol) -> void
+    def sfen: (Symbol) -> String
+    def self.from_sfen: (String, Symbol, Variant) -> Hand?
+  end
+end

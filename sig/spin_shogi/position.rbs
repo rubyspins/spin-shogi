@@ -1,0 +1,40 @@
+module SpinShogi
+  class Position
+    attr_reader board: Board
+    attr_reader color: Symbol
+
+    def initialize: (Board, Symbol, Hand, Hand) -> void
+    def variant: () -> Variant
+    def hand: (Symbol) -> Hand
+    def checked?: () -> bool
+    def legal_moves: () -> Array[Move]
+    def legal?: (Move) -> bool
+    def possible?: (Move) -> bool
+    def leaves_check?: (Move) -> bool
+    def move_from_usi: (String) -> Move?
+    def play: (Move) -> bool
+    def play!: (Move) -> void
+    def undo: (Move) -> void
+    def attackers: (Square) -> Array[Square]
+    def edit: (?from: Square?, ?piece: Piece?, ?to: Square?, ?hand: Symbol?) -> bool
+    def rotate: (Square) -> void
+    def piece_counts: () -> Hash[untyped, untyped]
+    def missing_counts: () -> Hash[untyped, untyped]
+    def sfen: (?Integer) -> String
+    def self.from_sfen: (String, ?Variant) -> Position?
+    def double_pawn?: (Move) -> bool
+    def pawn_drop_mate?: (Move) -> bool
+    private def free?: (Square) -> bool
+    private def own?: (Piece?) -> bool
+    private def board_moves: () -> Array[Move]
+    private def drops: () -> Array[Move]
+    private def board_move: (Piece, Square, Square, ?promote: bool) -> Move
+    private def possible_board_move?: (Move, Square) -> bool
+    private def legal_board_move?: (Move, Square) -> bool
+    private def legal_drop?: (Move) -> bool
+    private def lift_from_board: (Square, Square?, Symbol?) -> Piece?
+    private def lift_from_hand: (Piece?, Square?, Symbol?) -> Piece?
+    private def king_escapes?: (Square, Move) -> bool
+    private def pawn_capturable?: (Square, Move) -> bool
+  end
+end

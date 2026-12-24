@@ -1,0 +1,8 @@
+module SpinShogi
+  module Fouls
+    def self.classify: (Position, Move) -> Symbol
+    def self.captures_king?: (Move) -> bool
+    def self.classify_board_move: (Position, Move, Square) -> Symbol
+    def self.classify_drop: (Position, Move) -> Symbol
+  end
+end

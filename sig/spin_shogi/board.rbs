@@ -1,0 +1,21 @@
+module SpinShogi
+  class Board
+    attr_reader variant: Variant
+
+    def initialize: (?Variant) -> void
+    def []: (Square) -> Piece?
+    def []=: (Square, Piece?) -> void
+    def empty?: (Square) -> bool
+    def squares: () -> Array[Square]
+    def king: (Symbol) -> Square?
+    def pawn_on_file?: (Symbol, Integer) -> bool
+    def reaches?: (Square, Square) -> bool
+    def attacked?: (Square, Symbol, ?filled: Square?, ?ignore: Square?) -> bool
+    def checked?: (Symbol, ?filled: Square?, ?ignore: Square?) -> bool
+    def sfen: () -> String
+    def self.from_sfen: (String, ?Variant) -> Board?
+    def place_row: (String, Integer) -> bool
+    private def attacked_along?: (Integer, Square, Symbol, Square?, Square?) -> bool
+    private def rank_sfen: (Integer) -> String
+  end
+end

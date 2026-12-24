@@ -1,0 +1,10 @@
+{
+  "engine": "fairy-stockfish-nnue.wasm@1.1.12",
+  "sfen": "rbsgk/4p/5/P4/KGSBR b - 1",
+  "perft": {
+    "1": 14,
+    "2": 181,
+    "3": 2512,
+    "4": 35401
+  }
+}
