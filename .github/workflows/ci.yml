@@ -13,7 +13,7 @@ permissions:
 
 env:
   # rubyspins/spinel at a revision that compiles the specs, built once per image.
-  SPINEL_REV: a5efed85a74e93e081fdeb63f28fab3030146280
+  SPINEL_REV: 7783a8c658624987a17529aa9d43abe7e44e7f15
 
 jobs:
   verify:
