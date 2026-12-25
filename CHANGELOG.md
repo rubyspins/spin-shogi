@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 (2026-12-25)
+
+- Checked on rubyspins/spinel `7783a8c658`, which has upstream Spinel's latest changes. The code is unchanged.
+
 ## 0.1.0 (2026-12-25)
 
 First version.
