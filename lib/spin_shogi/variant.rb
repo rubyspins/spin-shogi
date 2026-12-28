@@ -27,9 +27,7 @@ module SpinShogi
 
     def piece?(piece) = !@absent.include?(piece.type)
 
-    def promotion_zone?(color, rank)
-      color == :black ? rank <= @promotion_ranks : rank > @ranks - @promotion_ranks
-    end
+    def promotion_zone?(color, rank) = color == :black ? rank <= @promotion_ranks : rank > @ranks - @promotion_ranks
 
     # Whether a piece going between these squares may promote.
     def promotes?(color, from, to) = promotion_zone?(color, from.rank) || promotion_zone?(color, to.rank)

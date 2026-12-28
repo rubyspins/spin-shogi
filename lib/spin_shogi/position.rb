@@ -217,9 +217,7 @@ module SpinShogi
 
     # A promotion is part of what a move is.
     # :reek:BooleanParameter
-    def board_move(piece, from, to, promote: false)
-      Move.new(@color, piece.type, from, to, captured: @board[to]&.type, promote: promote)
-    end
+    def board_move(piece, from, to, promote: false) = Move.new(@color, piece.type, from, to, captured: @board[to]&.type, promote:)
 
     def possible_board_move?(move, from)
       piece = @board[from]

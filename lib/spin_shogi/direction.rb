@@ -25,8 +25,8 @@ module SpinShogi
     DY = [-1, 1, 0, 0, -1, -1, 1, 1, -2, -2, 2, 2].freeze
 
     # The direction for the signs of a distance, read as a 3x3 grid: up-left first, then along the row.
-    COMPASS = {0 => LEFT_UP, 1 => UP, 2 => RIGHT_UP, 3 => LEFT, 5 => RIGHT, 6 => LEFT_DOWN, 7 => DOWN, 8 => RIGHT_DOWN}.freeze
-    KNIGHT_COMPASS = {0 => LEFT_UP_KNIGHT, 2 => RIGHT_UP_KNIGHT, 6 => LEFT_DOWN_KNIGHT, 8 => RIGHT_DOWN_KNIGHT}.freeze
+    COMPASS = { 0 => LEFT_UP, 1 => UP, 2 => RIGHT_UP, 3 => LEFT, 5 => RIGHT, 6 => LEFT_DOWN, 7 => DOWN, 8 => RIGHT_DOWN }.freeze
+    KNIGHT_COMPASS = { 0 => LEFT_UP_KNIGHT, 2 => RIGHT_UP_KNIGHT, 6 => LEFT_DOWN_KNIGHT, 8 => RIGHT_DOWN_KNIGHT }.freeze
 
     REVERSE = [DOWN, UP, RIGHT, LEFT, RIGHT_DOWN, LEFT_DOWN, RIGHT_UP, LEFT_UP,
                RIGHT_DOWN_KNIGHT, LEFT_DOWN_KNIGHT, RIGHT_UP_KNIGHT, LEFT_UP_KNIGHT].freeze

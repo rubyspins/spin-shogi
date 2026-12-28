@@ -22,9 +22,7 @@ module SpinShogi
     end
 
     # The next square in a direction, or nil past the edge.
-    def neighbor(direction)
-      Square.at(@file - Direction::DX[direction], @rank + Direction::DY[direction])
-    end
+    def neighbor(direction) = Square.at(@file - Direction::DX[direction], @rank + Direction::DY[direction])
 
     # The direction to another square, or nil when no piece could go there in one move.
     def direction_to(other)
