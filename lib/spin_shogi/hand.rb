@@ -6,9 +6,7 @@ require_relative "variant"
 module SpinShogi
   # The pieces a player holds for dropping.
   class Hand
-    def initialize
-      @counts = Array.new(Piece::HAND_TYPES.length, 0)
-    end
+    def initialize = @counts = Array.new(Piece::HAND_TYPES.length, 0)
 
     # A piece that cannot be held counts as -1: tsshogi reads NaN there, so "is it zero?" is
     # false for a king too. Play without rules can leave a debt, which reads as zero.

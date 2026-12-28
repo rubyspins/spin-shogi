@@ -78,7 +78,7 @@ describe SpinShogi::Board do
 
   it "places the pieces where the SFEN says" do
     start = board(STANDARD)
-    {"5i" => "K", "5a" => "k", "8h" => "B", "2h" => "R", "2b" => "b", "8b" => "r", "1a" => "l"}.each do |usi, piece|
+    { "5i" => "K", "5a" => "k", "8h" => "B", "2h" => "R", "2b" => "b", "8b" => "r", "1a" => "l" }.each do |usi, piece|
       expect(start[at(usi)].sfen).to eq(piece)
     end
     expect(start[at("5e")]).to be_nil

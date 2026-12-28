@@ -59,12 +59,10 @@ module SpinShogi
 
     def checked?(color, filled: nil, ignore: nil)
       square = king(color)
-      square ? attacked?(square, Color.opposite(color), filled: filled, ignore: ignore) : false
+      square ? attacked?(square, Color.opposite(color), filled:, ignore:) : false
     end
 
-    def sfen
-      (1..@variant.ranks).map { |rank| rank_sfen(rank) }.join("/")
-    end
+    def sfen = (1..@variant.ranks).map { |rank| rank_sfen(rank) }.join("/")
 
     # The board an SFEN field describes, or nil.
     def self.from_sfen(sfen, variant = Variant::STANDARD)
