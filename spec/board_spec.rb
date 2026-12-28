@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 require "spin_spec/autorun"
 require_relative "../lib/spin_shogi"
 

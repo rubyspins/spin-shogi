@@ -1,6 +1,4 @@
 #!/usr/bin/env ruby
-# frozen_string_literal: true
-
 # Runs the specs on CRuby and as Spinel binaries, several at once. Fails when any fails.
 #   bin/specs [spec...]    default: every spec
 # SPINEL names the compiler (default: the one on PATH), and JOBS how many run at once.
@@ -9,6 +7,9 @@ require "bundler/setup"
 require "etc"
 require "fileutils"
 require "open3"
+
+# The programs it runs freeze their string literals, as Spinel does.
+ENV["RUBYOPT"] = [ENV["RUBYOPT"], "--enable-frozen-string-literal"].compact.join(" ")
 
 Encoding.default_external = Encoding::UTF_8
 
