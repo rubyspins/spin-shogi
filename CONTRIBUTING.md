@@ -2,7 +2,7 @@
 
 ## First contribution walkthrough
 
-1. Install Ruby (>= 3.2), Bundler, and Spinel (`spin` and `spinel` on `PATH`).
+1. Install Ruby (>= 3.4), Bundler, and Spinel (`spin` and `spinel` on `PATH`).
 2. Edit `lib/spin_shogi/` and its types in `sig/`, and add examples in `spec/`. Then run `bin/specs` and `bin/lint`.
 3. Run `./bin/verify`. Both CRuby (isolated gem + Bundler) and Spinel (`spin test` + sibling native consumer) must match byte for byte.
 4. Keep CRuby-only test dependencies outside `test/*.rb` so `spin test` stays self-contained.
