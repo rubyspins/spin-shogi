@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 # The rules of shogi: pieces, boards, positions and moves. No I/O, clock or threads.
 module SpinShogi
   VERSION = "0.1.2"

@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 module SpinShogi
   # The twelve ways a piece can move, seen from black's side: up is towards white.
   module Direction
