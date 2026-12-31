@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 module SpinShogi
   # The two players: :black moves first (先手), :white second (後手).
   module Color
